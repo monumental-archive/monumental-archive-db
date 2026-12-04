@@ -12,9 +12,8 @@
 #     (.github/workflows/continuous.yml) over the bytes that get
 #     signed, never over a local twin the gate would throw away.
 #
-# If a task is ever added here it must carry a shell pin beside it —
-# `[task_config] shell = "bash -euo pipefail -c"` — because mise's
-# default inline shell is `sh -c -o errexit`, which has neither
-# pipefail nor nounset (.github#700).
+# If a task is ever added it is a file task in mise's default task
+# directory (`mise-tasks/`), never a `run` string, and it runs on its
+# own shebang (.github#2189); no `[task_config] shell` line is needed.
 [settings]
 lockfile = true

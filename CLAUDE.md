@@ -42,8 +42,8 @@ SHA `.github/workflows/ci.yml` pins.
 
 Nothing is pinned or configured here that the belt already delivers.
 `mise.toml` carries no tools and no tasks on purpose; if a task is ever
-added it needs `[task_config] shell = "bash -euo pipefail -c"` beside it
-(`.github#700`).
+added it is a file task under `mise-tasks/`, never a `run` string, and
+runs on its own shebang (`.github#2189`).
 
 ## Architecture / invariants
 
