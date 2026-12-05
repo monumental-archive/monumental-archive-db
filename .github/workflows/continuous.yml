@@ -1,6 +1,8 @@
 # The continuous archetype: digest publish on merge, weekly rebuild, no
 # tags, no versions. For repositories whose artifact's "version" is its
-# pin set (monumental-archive-db).
+# pin set (monumental-archive-db). The shared workflow's last act is to
+# start this repository's level workflow, so the levels are re-judged
+# when the stream moves (#2397).
 ---
 name: continuous
 
@@ -22,7 +24,7 @@ concurrency:
 
 jobs:
   publish:
-    uses: monumental-archive/.github/.github/workflows/continuous.yml@ba6c174f959ca1413a1dcc55f59f5d55d8a7e324 # v1.80.0
+    uses: monumental-archive/.github/.github/workflows/continuous.yml@9fdefe587cbc19098f24abe7d2f799e64ff9717a # v1.80.1
     with:
       smoke-test: scripts/db-image-smoke.sh
     permissions:
@@ -32,5 +34,8 @@ jobs:
       attestations: write # this repository's attestations, read and write
       artifact-metadata: write # this repository's artifact storage records, read and write
       issues: write # the callee's report job: its workflow's red-check issue (#1887)
-      actions: read # the callee's report job: the run's job list and job logs (#1887)
+      # Read, for the callee's report job: the run's job list and job
+      # logs (#1887). Write, for its level job: it starts this
+      # repository's level workflow (#2397).
+      actions: write # this repository's workflows and runs, read and write
 ...
