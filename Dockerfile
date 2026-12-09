@@ -84,7 +84,7 @@ FROM base
 # renovate: datasource=deb depName=postgis packageName=postgresql-19-postgis-3
 ARG POSTGIS_VERSION=3.7.0+dfsg-1.pgdg13+2
 # renovate: datasource=deb depName=pgaudit packageName=postgresql-19-pgaudit
-ARG PGAUDIT_VERSION=19.0-1.pgdg13+1
+ARG PGAUDIT_VERSION=19.0-2.pgdg13+1
 # plpgsql_check: files on disk for a consumer's tests, loaded by nothing
 # this image starts. The CMD below does not preload it and no init script
 # creates it; a consumer's test stack switches it on with its own command
