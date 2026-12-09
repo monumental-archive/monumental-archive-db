@@ -82,7 +82,7 @@ FROM base
 # cannot use older library version 3.6.4". The two are built from one
 # source package, so one ARG is the right number of pins.
 # renovate: datasource=deb depName=postgis packageName=postgresql-19-postgis-3
-ARG POSTGIS_VERSION=3.7.0+dfsg-2.pgdg13+1
+ARG POSTGIS_VERSION=3.7.0+dfsg-3.pgdg13+1
 # renovate: datasource=deb depName=pgaudit packageName=postgresql-19-pgaudit
 ARG PGAUDIT_VERSION=19.0-2.pgdg13+1
 # plpgsql_check: files on disk for a consumer's tests, loaded by nothing
