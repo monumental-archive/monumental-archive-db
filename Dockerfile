@@ -94,7 +94,7 @@ ARG PGAUDIT_VERSION=19.0-2.pgdg13+1
 # the package mirror in the test's path, and the image it tested was not
 # the image it shipped (#86).
 # renovate: datasource=deb depName=plpgsql-check packageName=postgresql-19-plpgsql-check
-ARG PLPGSQL_CHECK_VERSION=2.11.1-1.pgdg13+1
+ARG PLPGSQL_CHECK_VERSION=2.12.1-1.pgdg13+1
 RUN apt-get update \
   && apt-get install -y --no-install-recommends \
     "postgresql-19-postgis-3=${POSTGIS_VERSION}" \
