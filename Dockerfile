@@ -53,7 +53,7 @@ FROM postgres:19-trixie@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe
 # failed to load on 18.6 ("undefined symbol: heap_datum_check"), so this
 # pin and the base digest above move together. Nothing but the smoke test catches that — it
 # loads the library in the server it ships with, before any push.
-FROM ghcr.io/monumental-archive/edtf-postgres:2.0.0-pg19-artifact@sha256:9a4b986b4b48be8b54a86fbebae598264e4a6a117b97382ec397a10018370c75 AS edtf
+FROM ghcr.io/monumental-archive/edtf-postgres:2.0.3-pg19-artifact@sha256:b9e540819a0aec8aeeafdf4bb18ab257833a19d69598b5fdda46c3522a05f9c3 AS edtf
 
 # --- runtime ---------------------------------------------------------------
 FROM base
