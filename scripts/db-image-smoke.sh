@@ -10,6 +10,9 @@
 # This runs on the native runner for the architecture that just built the
 # image — a green leg on one architecture proves nothing about the other.
 set -euo pipefail
+# q runs inside $(…), where bash would otherwise turn errexit off for
+# the function's body.
+shopt -s inherit_errexit
 
 image=${1:?usage: db-image-smoke.sh <image-ref>}
 container="db-smoke-$$"
