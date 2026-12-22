@@ -27,8 +27,8 @@ the canon owns.
 The org toolbelt is the whole toolchain, delivered from the canon at the
 SHA `.github/workflows/ci.yml` pins.
 
-- `mise trust && mise install && mise run hooks:install` — once per
-  clone.
+- Set a new clone up with the once-per-clone lines in the
+  [README](README.md#development).
 - `mise run ci` — the whole gate, identical locally and in CI (belt
   linters over tracked files, then whatever repo tasks exist; this repo
   defines none).

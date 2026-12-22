@@ -138,13 +138,18 @@ at the SHA `.github/workflows/ci.yml` pins. This repository carries no
 linter configuration of its own — the belt passes each tool its config
 at run time, so there is no second copy here to drift.
 
+Once per clone, run:
+
 ```bash
-mise trust && mise install && mise run hooks:install   # once per clone
-mise run ci                                            # the whole gate
+mise trust
+mise x lefthook -- lefthook install
+mise x lefthook -- lefthook run post-checkout
+mise install
 ```
 
-`mise run ci` is exactly what the shared gate runs on a pull request:
-same tools, same versions, same order, from the same lockfile.
+`mise run ci` is the whole gate, exactly what the shared gate runs on a
+pull request: same tools, same versions, same order, from the same
+lockfile.
 
 Building the image is not part of the gate — the publish path builds it,
 smoke-tests it, and signs what it published, so a gate build would prove
