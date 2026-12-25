@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   publish:
-    uses: monumental-archive/.github/.github/workflows/continuous.yml@716ca463aec521b4ecb419c804e8f88a5dafadfd # v2.1.1
+    uses: monumental-archive/.github/.github/workflows/continuous.yml@270e711d0a53f1bc9e019fbdcc575401a3a13fc1 # v4.0.0
     with:
       smoke-test: scripts/db-image-smoke.sh
     permissions:
@@ -38,4 +38,5 @@ jobs:
       # logs (#1887). Write, for its level job: it starts this
       # repository's level workflow (#2397).
       actions: write # this repository's workflows and runs, read and write
+      checks: read # a cancelled leg's annotations
 ...
