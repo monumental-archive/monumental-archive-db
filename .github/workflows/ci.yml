@@ -43,5 +43,5 @@ jobs:
       # measured on stele's standup, where this template's silence was
       # the one gate finding).
       contents: read # checkout of this repo and of the toolbelt
-    uses: monumental-archive/.github/.github/workflows/ci.yml@9964b2975b1becb7456b7c71522d6ca1a5e9404e # v4.1.0
+    uses: monumental-archive/.github/.github/workflows/ci.yml@4c884103a9887461fab287f2906f901df358b6af # v5.1.1
 ...
