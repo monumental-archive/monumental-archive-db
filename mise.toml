@@ -1,6 +1,5 @@
-# Repo-specific tools and tasks only; the org belt arrives globally
-# (mise/config.toml in monumental-archive/.github, delivered at the SHA
-# the gate stub pins). This repository has neither, deliberately:
+# Repo-specific tools and tasks only. This repository has neither,
+# deliberately:
 #
 #   - Every tool the old Taskfile ran — hadolint, trivy, shellcheck,
 #     shfmt, actionlint, zizmor, gitleaks, yamllint, taplo, typos,
