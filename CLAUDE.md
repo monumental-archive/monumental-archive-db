@@ -24,8 +24,11 @@ the canon owns.
 
 ## Commands
 
-The org toolbelt is the whole toolchain, delivered from the canon at the
-SHA `.github/workflows/ci.yml` pins.
+The org toolbelt is the whole toolchain. `mise.toml` and each
+`mise.<env>.toml` include it from the canon at the SHA
+`.github/workflows/ci.yml` pins, and it is locked in the lock beside
+each: a moved pin is followed by
+`MISE_ENV=pypi,python,typescript mise lock`.
 
 - Set a new clone up with the once-per-clone lines in the
   [README](README.md#development).
@@ -41,6 +44,9 @@ SHA `.github/workflows/ci.yml` pins.
   prove something about bytes nobody ships.
 
 Nothing is pinned or configured here that the belt already delivers.
+The files the canon masters (every workflow, `.editorconfig`,
+`lefthook.yml`, `mise.linux.toml` and the rest) are generated: change
+`.github/canon.toml` and run `mise run fix`, never the file.
 `mise.toml` carries no tools and no tasks on purpose; if a task is ever
 added it is a file task under `mise-tasks/`, never a `run` string, and
 runs on its own shebang (`.github#2189`).
@@ -108,7 +114,7 @@ copied into this repository.
 ## Enforcement layer
 
 Git hooks come from the canon by remote (`lefthook.yml` pins a canon
-tag): typos and actionlint at pre-commit, the commit canon and the DCO
+tag): typos and arbitre at pre-commit, the commit canon and the DCO
 sign-off at commit-msg, `mise run ci` at pre-push. Commits are
 conventional, imperative, lowercase, 72 columns, signed off; the PR
 title becomes the squash subject and is held to the same rules. Fixing

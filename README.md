@@ -131,10 +131,11 @@ verify it — with `gosu` removed as dead code.
 
 ## Development
 
-The organisation's toolbelt is the whole toolchain: pinned versions,
-per-platform checksums, one lockfile, delivered from
+The organisation's toolbelt is the whole toolchain. `mise.toml` and each
+`mise.<env>.toml` include it from
 [monumental-archive/.github](https://github.com/monumental-archive/.github)
-at the SHA `.github/workflows/ci.yml` pins. This repository carries no
+at the SHA `.github/workflows/ci.yml` pins, and the lock beside each
+holds the versions and per-platform checksums. This repository carries no
 linter configuration of its own — the belt passes each tool its config
 at run time, so there is no second copy here to drift.
 
@@ -142,14 +143,16 @@ Once per clone, run:
 
 ```bash
 mise trust
-mise x lefthook -- lefthook install
-mise x lefthook -- lefthook run post-checkout
 mise install
+mise x lefthook -- lefthook install
 ```
+
+The workflows and the other files the canon masters are generated: change
+`.github/canon.toml` and run `mise run fix`, never the file.
 
 `mise run ci` is the whole gate, exactly what the shared gate runs on a
 pull request: same tools, same versions, same order, from the same
-lockfile.
+locks.
 
 Building the image is not part of the gate — the publish path builds it,
 smoke-tests it, and signs what it published, so a gate build would prove
