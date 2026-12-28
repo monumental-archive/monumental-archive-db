@@ -129,7 +129,7 @@ trail without any error — a silent failure of a security control.
   lives in a repository of its own, the org signer, which holds
   `id-token: write` and runs no caller-supplied code. No manual publish
   path exists, `mise run ci` in a shell and the shared gate run the same
-  tasks from the same lockfile in the same order, and every signing path
+  tasks from the same locks in the same order, and every signing path
   builds cold: a cache is an unattested build input, so the org's
   attested paths carry none.
 - **Defence in depth on the extension pin — currently single, not
@@ -167,7 +167,7 @@ trail without any error — a silent failure of a security control.
 | Publishing something that was never proved | The publish invariant, now the org's shared one: build and smoke before any push; after the index exists, pull it back by digest and re-prove; sign last and only on proof. | the org's `continuous.yml` → `build-oci-image.yml` → `assemble-oci-index.yml` → signer |
 | A signature that succeeds but does not verify | Signing is the org signer's, and the org verifies its own output as a stranger would rather than trusting a step's exit code. | the signer repository, and the org's verification path |
 | Silent loss of a security control | The smoke test asserts against `pg_get_loaded_modules()`, not `\dx`. `\dx` reports what is *installable*; only the former proves pgaudit is actually loaded. | [scripts/db-image-smoke.sh](../scripts/db-image-smoke.sh) |
-| Vulnerable or malformed CI workflows | actionlint and zizmor from the belt on every commit and in the shared gate, plus the belt's structural workflow lints (SHA-pinned `uses:`, stated nested permissions, no cache on an attested path, the capability boundary); the online audits run on the Monday cron. SAST is the org security configuration's default CodeQL setup, not a workflow here. | `mise run ci`, `.github/workflows/dependencies.yml` |
+| Vulnerable or malformed CI workflows | arbitre from the belt on every commit and in the shared gate (SHA-pinned `uses:` among its rules), plus the belt's structural workflow lints (stated nested permissions, no cache on an attested path, the capability boundary); the online audits run on the Monday cron. SAST is the org security configuration's default CodeQL setup, not a workflow here. | `mise run ci`, `.github/workflows/dependencies.yml` |
 | Unpinned CI actions | Every `uses:` is pinned to a full commit SHA with the version in a trailing comment. | `.github/workflows/` |
 | Credential leakage | gitleaks over tracked files in the gate; `persist-credentials: false` on every checkout; no long-lived publishing secret exists. | `mise run lint:gitleaks` |
 | Dockerfile antipatterns | hadolint from the belt in the gate, at the org's configuration rather than a repo-local copy of it. | `mise run lint:hadolint` |

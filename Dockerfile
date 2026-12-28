@@ -111,6 +111,11 @@ RUN apt-get update \
 COPY --from=edtf /lib/edtf_postgres.so /usr/lib/postgresql/19/lib/
 COPY --from=edtf /share/extension/edtf_postgres* /usr/share/postgresql/19/extension/
 
+# This repository's own licence texts, which the canon's shared image
+# build requires of every image it publishes (.github#3449). The base's
+# and the Debian packages' texts are theirs, and stay where they are.
+COPY LICENSES/ /usr/share/licenses/monumental-archive-db/LICENSES/
+
 # gosu exists to drop root→postgres; this image starts as postgres (USER
 # below), so it's dead code — and it ships with stale-Go-stdlib CVEs. Gone.
 # The initdb.d directory is emptied because the consuming archive is
