@@ -45,7 +45,9 @@ each: a moved pin is followed by `MISE_ENV=pypi mise lock`.
 Nothing is pinned or configured here that the belt already delivers.
 The files the canon masters (every workflow, `.editorconfig`,
 `lefthook.yml`, `mise.linux.toml` and the rest) are generated: change
-`.github/canon.toml` and run `mise run fix`, never the file.
+`.github/canon.toml` and run `mise run fix`, never the file. In
+`mise.toml` and each `mise.<env>.toml` the canon's part, the includes,
+ends at a marker line, and what is below it is this repository's.
 `mise.toml` carries no tools and no tasks on purpose; if a task is ever
 added it is a file task under `mise-tasks/`, never a `run` string, and
 runs on its own shebang (`.github#2189`).

@@ -148,7 +148,9 @@ mise x lefthook -- lefthook install
 ```
 
 The workflows and the other files the canon masters are generated: change
-`.github/canon.toml` and run `mise run fix`, never the file.
+`.github/canon.toml` and run `mise run fix`, never the file. In
+`mise.toml` and each `mise.<env>.toml` the canon's part, the includes,
+ends at a marker line, and what is below it is this repository's.
 
 `mise run ci` is the whole gate, exactly what the shared gate runs on a
 pull request: same tools, same versions, same order, from the same
