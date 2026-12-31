@@ -27,7 +27,8 @@ the canon owns.
 The org toolbelt is the whole toolchain. `mise.toml` and each
 `mise.<env>.toml` include it from the canon at the SHA
 `.github/workflows/ci.yml` pins, and it is locked in the lock beside
-each: a moved pin is followed by `MISE_ENV=pypi mise lock`.
+each: a moved pin is followed by
+`MISE_LOCKED=0 mise run belt -- lock-follow`.
 
 - Set a new clone up with the once-per-clone lines in the
   [README](README.md#development).
